@@ -1,0 +1,135 @@
+2025-10-29 06:05:48 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 06:05:48 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: ChargeAlternatorVoltage | Value: 12.2
+2025-10-29 06:05:48 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 48 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: ChargeAlternatorVoltage | Value: 12.2
+2025-10-29 06:05:49 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 06:05:49 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineSpeed | Value: 3708
+2025-10-29 06:05:49 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 49 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: EngineSpeed | Value: 3708
+2025-10-29 06:05:49 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 06:05:49 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorFrequency | Value: 61.8
+2025-10-29 06:05:49 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 50 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorFrequency | Value: 61.8
+2025-10-29 06:05:49 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 06:05:49 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1-L2voltage | Value: 240.2
+2025-10-29 06:05:49 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 51 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1-L2voltage | Value: 240.2
+2025-10-29 06:05:49 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 06:05:49 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1current | Value: 5.9
+2025-10-29 06:05:49 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 52 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1current | Value: 5.9
+2025-10-29 06:06:10 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen1 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 06:06:10 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: InSideTemp | Value: 30
+2025-10-29 06:06:10 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 55 | Customer: bchydro | Site: 2 | Generator: gen1 | Key: InSideTemp | Value: 30
+2025-10-29 06:50:32 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen2 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 06:50:32 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 13.9
+2025-10-29 06:50:32 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 54 | Customer: bchydro | Site: 2 | Generator: gen2 | Key: EngineBatteryVoltage | Value: 13.9
+2025-10-29 06:51:09 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 3 | Generator: gen2 | Topic: pioneer/prod/bchydro/3/genname | Validation: customer_list
+2025-10-29 06:51:09 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-29 06:51:09 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 57 | Customer: bchydro | Site: 3 | Generator: gen2 | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-29 06:54:52 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen1 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 06:54:52 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: InSideTemp | Value: 27
+2025-10-29 06:54:52 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 55 | Customer: bchydro | Site: 2 | Generator: gen1 | Key: InSideTemp | Value: 27
+2025-10-29 10:17:15 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen1 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:15 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: InSideTemp | Value: 34
+2025-10-29 10:17:16 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 55 | Customer: bchydro | Site: 2 | Generator: gen1 | Key: InSideTemp | Value: 34
+2025-10-29 10:17:22 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 3 | Generator: gen1 | Topic: pioneer/prod/bchydro/3/genname | Validation: customer_list
+2025-10-29 10:17:22 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 12.9
+2025-10-29 10:17:22 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 53 | Customer: bchydro | Site: 3 | Generator: gen1 | Key: EngineBatteryVoltage | Value: 12.9
+2025-10-29 10:17:26 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:26 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: ChargeAlternatorVoltage | Value: 12.2
+2025-10-29 10:17:26 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 48 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: ChargeAlternatorVoltage | Value: 12.2
+2025-10-29 10:17:26 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:26 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineSpeed | Value: 3684
+2025-10-29 10:17:26 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 49 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: EngineSpeed | Value: 3684
+2025-10-29 10:17:27 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:27 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorFrequency | Value: 61.4
+2025-10-29 10:17:27 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 50 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorFrequency | Value: 61.4
+2025-10-29 10:17:27 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:27 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1-L2voltage | Value: 239.8
+2025-10-29 10:17:27 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 51 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1-L2voltage | Value: 239.8
+2025-10-29 10:17:27 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:27 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1current | Value: 5.5
+2025-10-29 10:17:27 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 52 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1current | Value: 5.5
+2025-10-29 10:17:31 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen1 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:31 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: InSideTemp | Value: 33
+2025-10-29 10:17:31 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 55 | Customer: bchydro | Site: 2 | Generator: gen1 | Key: InSideTemp | Value: 33
+2025-10-29 10:17:39 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 3 | Generator: gen1 | Topic: pioneer/prod/bchydro/3/genname | Validation: customer_list
+2025-10-29 10:17:39 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 12.8
+2025-10-29 10:17:39 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 53 | Customer: bchydro | Site: 3 | Generator: gen1 | Key: EngineBatteryVoltage | Value: 12.8
+2025-10-29 10:17:43 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:43 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineSpeed | Value: 3690
+2025-10-29 10:17:43 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 49 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: EngineSpeed | Value: 3690
+2025-10-29 10:17:43 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:43 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorFrequency | Value: 61.5
+2025-10-29 10:17:43 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 50 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorFrequency | Value: 61.5
+2025-10-29 10:17:43 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:43 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1-L2voltage | Value: 237.0
+2025-10-29 10:17:43 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 51 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1-L2voltage | Value: 237.0
+2025-10-29 10:17:44 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:44 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1current | Value: 5.4
+2025-10-29 10:17:44 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 52 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1current | Value: 5.4
+2025-10-29 10:17:44 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:44 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL2current | Value: 2.3
+2025-10-29 10:17:44 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 56 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL2current | Value: 2.3
+2025-10-29 10:17:59 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:59 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineSpeed | Value: 3684
+2025-10-29 10:17:59 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 49 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: EngineSpeed | Value: 3684
+2025-10-29 10:17:59 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:59 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorFrequency | Value: 61.4
+2025-10-29 10:17:59 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 50 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorFrequency | Value: 61.4
+2025-10-29 10:17:59 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:17:59 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1-L2voltage | Value: 237.2
+2025-10-29 10:17:59 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 51 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1-L2voltage | Value: 237.2
+2025-10-29 10:18:00 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:18:00 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1current | Value: 5.1
+2025-10-29 10:18:00 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 52 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1current | Value: 5.1
+2025-10-29 10:18:00 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:18:00 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL2current | Value: 2.4
+2025-10-29 10:18:00 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 56 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL2current | Value: 2.4
+2025-10-29 10:18:10 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen2 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:18:10 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-29 10:18:10 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 54 | Customer: bchydro | Site: 2 | Generator: gen2 | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-29 10:18:12 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 3 | Generator: gen1 | Topic: pioneer/prod/bchydro/3/genname | Validation: customer_list
+2025-10-29 10:18:12 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 12.9
+2025-10-29 10:18:12 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 53 | Customer: bchydro | Site: 3 | Generator: gen1 | Key: EngineBatteryVoltage | Value: 12.9
+2025-10-29 10:18:16 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:18:16 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: ChargeAlternatorVoltage | Value: 12.1
+2025-10-29 10:18:16 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 48 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: ChargeAlternatorVoltage | Value: 12.1
+2025-10-29 10:18:16 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:18:16 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1-L2voltage | Value: 236.8
+2025-10-29 10:18:16 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 51 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1-L2voltage | Value: 236.8
+2025-10-29 10:18:16 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:18:16 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1current | Value: 5.5
+2025-10-29 10:18:16 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 52 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1current | Value: 5.5
+2025-10-29 10:53:55 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:53:55 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: ChargeAlternatorVoltage | Value: 12.1
+2025-10-29 10:53:55 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 48 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: ChargeAlternatorVoltage | Value: 12.1
+2025-10-29 10:53:56 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:53:56 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1-L2voltage | Value: 238.1
+2025-10-29 10:53:56 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 51 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1-L2voltage | Value: 238.1
+2025-10-29 10:53:56 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:53:56 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1current | Value: 5.2
+2025-10-29 10:53:56 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 52 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1current | Value: 5.2
+2025-10-29 10:53:56 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 3 | Generator: gen2 | Topic: pioneer/prod/bchydro/3/genname | Validation: customer_list
+2025-10-29 10:53:56 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-29 10:53:56 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 57 | Customer: bchydro | Site: 3 | Generator: gen2 | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-29 10:54:06 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen2 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:54:06 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 13.9
+2025-10-29 10:54:06 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 54 | Customer: bchydro | Site: 2 | Generator: gen2 | Key: EngineBatteryVoltage | Value: 13.9
+2025-10-29 10:54:23 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 3 | Generator: gen1 | Topic: pioneer/prod/bchydro/3/genname | Validation: customer_list
+2025-10-29 10:54:23 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 12.8
+2025-10-29 10:54:23 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 53 | Customer: bchydro | Site: 3 | Generator: gen1 | Key: EngineBatteryVoltage | Value: 12.8
+2025-10-29 10:54:28 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:54:28 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: ChargeAlternatorVoltage | Value: 12.1
+2025-10-29 10:54:28 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 48 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: ChargeAlternatorVoltage | Value: 12.1
+2025-10-29 10:54:28 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:54:28 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineBatteryVoltage | Value: 13.9
+2025-10-29 10:54:28 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 66 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: EngineBatteryVoltage | Value: 13.9
+2025-10-29 10:54:29 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:54:29 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: EngineSpeed | Value: 3648
+2025-10-29 10:54:29 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 49 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: EngineSpeed | Value: 3648
+2025-10-29 10:54:29 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:54:29 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorFrequency | Value: 60.8
+2025-10-29 10:54:29 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 50 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorFrequency | Value: 60.8
+2025-10-29 10:54:29 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:54:29 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1-L2voltage | Value: 240.6
+2025-10-29 10:54:29 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 51 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1-L2voltage | Value: 240.6
+2025-10-29 10:54:29 | INFO | telemetry.views:store_payload:96 | Received telemetry | Customer: bchydro | Site: 2 | Generator: gen3 | Topic: pioneer/prod/bchydro/2/genname | Validation: customer_list
+2025-10-29 10:54:29 | DEBUG | telemetry.views:store_payload:126 | Processing | Key: GeneratorL1current | Value: 10.9
+2025-10-29 10:54:29 | SUCCESS | telemetry.views:store_payload:148 | Updated telemetry | ID: 52 | Customer: bchydro | Site: 2 | Generator: gen3 | Key: GeneratorL1current | Value: 10.9

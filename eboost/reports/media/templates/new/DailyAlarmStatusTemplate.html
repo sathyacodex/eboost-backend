@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+    <title>e-Boost Daily System Status Report</title>
+    <style>
+        /* Special td styles with Carbone syntax - keeping as requested */
+        td {         
+                      
+            font-size: 12px;
+            text-align: center;
+            padding: 8px 3px;  
+              
+            vertical-align: middle;       
+            font-size: 12px;
+            font-weight: 400;
+            border-left: 1px solid #DEDEDE; 
+            border-right: 1px solid  #DEDEDE;
+            border-bottom: 1px solid  #f2f2f2;
+            font-family: Arial;
+            line-height: 100%;
+            letter-spacing: 0%; 
+            vertical-align: middle;
+        }
+        td:first-child {
+            text-align: left;
+            padding-left: 10px;
+          
+        }
+         
+        th {
+                      
+             border-right: 1px solid #DEDEDE;
+             border-left: 1px solid #DEDEDE;
+             border-bottom: 1px solid #DEDEDE;
+            
+            
+                  }
+        /* Row styling for alternating colors and hover effects */
+        tbody tr:nth-child(even) {
+            background: #f2f2f2 !important;
+        }  
+    </style>
+</head>
+<body style="box-sizing: border-box; font-family: Arial; padding: 20px; background-color: white; margin: 0;">
+    <div style="margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+             <div style="display: block;">
+                <img src="{d.custom_logo}" alt="Logo" style="width: 145.41px; height: auto; max-width: 100%;">
+            </div>
+            <div style="display: block;">
+                <img src="{d.pioneer_logo}" alt="Logo" style="width: 145.41px; height: auto; max-width: 100%;">
+            </div>
+        </div>
+        <div style="display: block;">
+            <p style="font-family: Arial; font-weight: 700; font-size: 20px; background-color: white; color: #094776; padding: 3px 0; text-align: center; margin: 0; line-height: 100%; letter-spacing: 0%;">{d.report_title}</p>
+        </div>
+        <p style="margin: 16px 0;"><small style="font-size: smaller;">Issued On : {d.reportDateTime}</small></p>
+        
+        <div style="display: block;">
+            <div style="overflow-x: auto; margin: 20px 0; -webkit-overflow-scrolling: touch;">
+                <table style="width: auto; border-collapse: collapse; min-width: auto; box-sizing: border-box; margin: 0 auto;">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" style=" text-align: center; border-right: 1px solid  #DEDEDE; font-family: Arial; border-bottom: 1px solid  #DEDEDE; font-size: 12px; background-color: #1674EA; color: white; font-weight: 700px; white-space: nowrap;">Device</th>
+                            <th colspan="{d.errorCount}" style=" text-align: center; border-right: 1px solid  #DEDEDE; font-family: Arial; border-bottom: 1px solid  #DEDEDE; font-size: 12px; background-color: #1674EA; color: white; font-weight: 700px; white-space: nowrap;">Alarm Errors</th>
+                            <th colspan="{d.warningCount}" style=" text-align: center; border-right: none; font-family: Arial; border-bottom: 1px solid  #DEDEDE; font-size: 12px; background-color: #1674EA; color: white; font-weight: 700px; white-space: nowrap;">Alarm Warnings</th>
+                        </tr>
+                        <tr>
+                            <th style=" writing-mode: sideways-rl; text-orientation: upright;  text-align: left;  font-size: 14px;  background-color: #1674EA; color: white; font-weight: normal; white-space: nowrap; font-family:Roboto;line-height: 100%; letter-spacing: .5px; vertical-align: middle; border-left: 1px solid #1674EA;">{d.headers[i].name}</th>
+                            <th style=" writing-mode: sideways-rl; text-orientation: upright;  text-align: left;  font-size: 14px;  background-color: #1674EA; color: white; font-weight: normal; white-space: nowrap; font-family:Roboto;line-height: 100%; letter-spacing: .5px; vertical-align: middle; border-left: 1px solid #1674EA;">{d.headers[i+1].name}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td {d.data[i].values[i].value:ifEQ(OFF):show('style="color:transparent"'):ifEQ(ON):show('style="color:darkgreen; font-weight: bolder; background:lightgray"'):elseShow()}>{d.data[i].values[i].value}</td>
+                            <td>{d.data[i].values[i+1].value}</td>
+                        </tr>
+                        <tr>
+                            <td {d.data[i+1].values[i].value:ifEQ(OFF):show('style="color:transparent"'):ifEQ(ON):show('style="color:darkgreen; font-weight: bolder; background:lightgray"'):elseShow()}>{d.data[i+1].values[i].value}</td>
+                            <td>{d.data[i+1].values[i+1].value}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Query Styles for Responsive Design -->
+    <style>
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 5px !important;
+            }
+            .container {
+                padding: 15px !important;
+                border-radius: 4px !important;
+                margin: 5px !important;
+            }
+            table {
+                min-width: 500px !important;
+            }
+            th {
+                padding: 8px 6px !important;
+              
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .container {
+                padding: 10px !important;
+                margin: 2px !important;
+            }
+            table {
+                min-width: 450px !important;
+            }
+            th {
+                padding: 6px 4px !important;
+               
+            }
+        }
+        
+        @media screen and (max-width: 360px) {
+            .container {
+                padding: 8px !important;
+            }
+            table {
+                min-width: 400px !important;
+            }
+            th {
+                padding: 4px 3px !important;
+             
+            }
+        }
+        
+        @media screen and (min-width: 1200px) {
+            .container {
+                padding: 30px !important;
+            }
+            th {
+                padding: 15px !important;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse;
+            }
+        }
+    </style>
+</body>
+</html>

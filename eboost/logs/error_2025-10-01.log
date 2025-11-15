@@ -1,0 +1,629 @@
+2025-10-01 07:45:36 | ERROR | reports.consolidated_views.download_views:download_carbone_report_now:111 | Unexpected error in download_carbone_report_now: %s
+Traceback (most recent call last):
+
+  File "/usr/lib/python3.12/threading.py", line 1030, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x7a05510adda0>
+    └ <Thread(Thread-1 (process_request_thread), started daemon 134162848405184)>
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x7a05510ada80>
+    └ <Thread(Thread-1 (process_request_thread), started daemon 134162848405184)>
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(Thread-1 (process_request_thread), started daemon 134162848405184)>
+    │    │        │    └ (<socket.socket fd=11, family=2, type=1, proto=0, laddr=('127.0.0.1', 8000), raddr=('127.0.0.1', 38452)>, ('127.0.0.1', 38452))
+    │    │        └ <Thread(Thread-1 (process_request_thread), started daemon 134162848405184)>
+    │    └ <bound method ThreadingMixIn.process_request_thread of <django.core.servers.basehttp.WSGIServer object at 0x7a053b3fb170>>
+    └ <Thread(Thread-1 (process_request_thread), started daemon 134162848405184)>
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+    │    │              │        └ ('127.0.0.1', 38452)
+    │    │              └ <socket.socket fd=11, family=2, type=1, proto=0, laddr=('127.0.0.1', 8000), raddr=('127.0.0.1', 38452)>
+    │    └ <function BaseServer.finish_request at 0x7a054e2094e0>
+    └ <django.core.servers.basehttp.WSGIServer object at 0x7a053b3fb170>
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    │    │                   │        │               └ <django.core.servers.basehttp.WSGIServer object at 0x7a053b3fb170>
+    │    │                   │        └ ('127.0.0.1', 38452)
+    │    │                   └ <socket.socket fd=11, family=2, type=1, proto=0, laddr=('127.0.0.1', 8000), raddr=('127.0.0.1', 38452)>
+    │    └ <class 'django.core.servers.basehttp.WSGIRequestHandler'>
+    └ <django.core.servers.basehttp.WSGIServer object at 0x7a053b3fb170>
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+    │    └ <function WSGIRequestHandler.handle at 0x7a054dd96c00>
+    └ <django.core.servers.basehttp.WSGIRequestHandler object at 0x7a0538f6f6b0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/servers/basehttp.py", line 227, in handle
+    self.handle_one_request()
+    │    └ <function WSGIRequestHandler.handle_one_request at 0x7a054dd96ca0>
+    └ <django.core.servers.basehttp.WSGIRequestHandler object at 0x7a0538f6f6b0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/servers/basehttp.py", line 252, in handle_one_request
+    handler.run(self.server.get_app())
+    │       │   │    │      └ <function WSGIServer.get_app at 0x7a054dd95c60>
+    │       │   │    └ <django.core.servers.basehttp.WSGIServer object at 0x7a053b3fb170>
+    │       │   └ <django.core.servers.basehttp.WSGIRequestHandler object at 0x7a0538f6f6b0>
+    │       └ <function BaseHandler.run at 0x7a054dd94540>
+    └ <django.core.servers.basehttp.ServerHandler object at 0x7a053b2eb950>
+  File "/usr/lib/python3.12/wsgiref/handlers.py", line 137, in run
+    self.result = application(self.environ, self.start_response)
+    │    │        │           │    │        │    └ <function BaseHandler.start_response at 0x7a054dd94900>
+    │    │        │           │    │        └ <django.core.servers.basehttp.ServerHandler object at 0x7a053b2eb950>
+    │    │        │           │    └ {'SHELL': '/bin/bash', 'SESSION_MANAGER': 'local/sathyamoorthy-HP-Laptop-15-fc0xxx:@/tmp/.ICE-unix/2610,unix/sathyamoorthy-HP...
+    │    │        │           └ <django.core.servers.basehttp.ServerHandler object at 0x7a053b2eb950>
+    │    │        └ <django.contrib.staticfiles.handlers.StaticFilesHandler object at 0x7a053b25e060>
+    │    └ None
+    └ <django.core.servers.basehttp.ServerHandler object at 0x7a053b2eb950>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/contrib/staticfiles/handlers.py", line 80, in __call__
+    return self.application(environ, start_response)
+           │    │           │        └ <bound method BaseHandler.start_response of <django.core.servers.basehttp.ServerHandler object at 0x7a053b2eb950>>
+           │    │           └ {'SHELL': '/bin/bash', 'SESSION_MANAGER': 'local/sathyamoorthy-HP-Laptop-15-fc0xxx:@/tmp/.ICE-unix/2610,unix/sathyamoorthy-HP...
+           │    └ <django.core.handlers.wsgi.WSGIHandler object at 0x7a054e2ac9e0>
+           └ <django.contrib.staticfiles.handlers.StaticFilesHandler object at 0x7a053b25e060>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/wsgi.py", line 124, in __call__
+    response = self.get_response(request)
+               │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │    └ <function BaseHandler.get_response at 0x7a054e0dab60>
+               └ <django.core.handlers.wsgi.WSGIHandler object at 0x7a054e2ac9e0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 140, in get_response
+    response = self._middleware_chain(request)
+               │    │                 └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │    └ <function convert_exception_to_response.<locals>.inner at 0x7a053b181760>
+               └ <django.core.handlers.wsgi.WSGIHandler object at 0x7a054e2ac9e0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <SecurityMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x7a053b181800>
+               │           └ <SecurityMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <corsheaders.middleware.CorsMiddleware object at 0x7a053b4f7770>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/corsheaders/middleware.py", line 56, in __call__
+    result = self.get_response(request)
+             │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+             │    └ <function convert_exception_to_response.<locals>.inner at 0x7a053b16e0c0>
+             └ <corsheaders.middleware.CorsMiddleware object at 0x7a053b4f7770>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <TenantMainMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab2e0>
+               │           └ <TenantMainMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <client.middleware.IpLoggingMiddleware object at 0x7a054e2acbc0>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/eboost/client/middleware.py", line 29, in __call__
+    response = self.get_response(request)
+               │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab240>
+               └ <client.middleware.IpLoggingMiddleware object at 0x7a054e2acbc0>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <whitenoise.middleware.WhiteNoiseMiddleware object at 0x7a054e2acbf0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/whitenoise/middleware.py", line 124, in __call__
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab380>
+           └ <whitenoise.middleware.WhiteNoiseMiddleware object at 0x7a054e2acbf0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <SessionMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab420>
+               │           └ <SessionMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <CommonMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab4c0>
+               │           └ <CommonMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <CsrfViewMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab560>
+               │           └ <CsrfViewMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <AuthenticationMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab600>
+               │           └ <AuthenticationMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <MessageMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab6a0>
+               │           └ <MessageMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <XFrameOptionsMiddleware get_response=AccountMiddleware.<locals>.middleware>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function AccountMiddleware.<locals>.middleware at 0x7a054e2ab740>
+               │           └ <XFrameOptionsMiddleware get_response=AccountMiddleware.<locals>.middleware>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function AccountMiddleware.<locals>.middleware at 0x7a054e2ab7e0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/allauth/account/middleware.py", line 29, in middleware
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function schema_middleware.<locals>.middleware at 0x7a054e2ab880>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function schema_middleware.<locals>.middleware at 0x7a054e2ab920>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/eboost/client/middleware.py", line 41, in middleware
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2ab9c0>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <silk.middleware.SilkyMiddleware object at 0x7a054e2aca40>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/silk/middleware.py", line 94, in __call__
+    response = self.get_response(request)
+               │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │    └ <function convert_exception_to_response.<locals>.inner at 0x7a054e2aba60>
+               └ <silk.middleware.SilkyMiddleware object at 0x7a054e2aca40>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <debug_toolbar.middleware.DebugToolbarMiddleware object at 0x7a053b25e0c0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/middleware.py", line 137, in __call__
+    response = toolbar.process_request(request)
+               │       │               └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │       └ <bound method Panel.process_request of <debug_toolbar.panels.history.panel.HistoryPanel object at 0x7a05386132c0>>
+               └ <debug_toolbar.toolbar.DebugToolbar object at 0x7a0538601520>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.versions.VersionsPanel object at 0x7a0538613230>>
+           └ <debug_toolbar.panels.history.panel.HistoryPanel object at 0x7a05386132c0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method TimerPanel.process_request of <debug_toolbar.panels.timer.TimerPanel object at 0x7a0538613200>>
+           └ <debug_toolbar.panels.versions.VersionsPanel object at 0x7a0538613230>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/timer.py", line 65, in process_request
+    return super().process_request(request)
+                                   └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.settings.SettingsPanel object at 0x7a053b28ce90>>
+           └ <debug_toolbar.panels.timer.TimerPanel object at 0x7a0538613200>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method HeadersPanel.process_request of <debug_toolbar.panels.headers.HeadersPanel object at 0x7a0538613290>>
+           └ <debug_toolbar.panels.settings.SettingsPanel object at 0x7a053b28ce90>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/headers.py", line 48, in process_request
+    return super().process_request(request)
+                                   └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.request.RequestPanel object at 0x7a0538613260>>
+           └ <debug_toolbar.panels.headers.HeadersPanel object at 0x7a0538613290>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.sql.panel.SQLPanel object at 0x7a053b14abd0>>
+           └ <debug_toolbar.panels.request.RequestPanel object at 0x7a0538613260>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.staticfiles.StaticFilesPanel object at 0x7a05386137d0>>
+           └ <debug_toolbar.panels.sql.panel.SQLPanel object at 0x7a053b14abd0>
+  [Previous line repeated 5 more times]
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <bound method BaseHandler._get_response of <django.core.handlers.wsgi.WSGIHandler object at 0x7a054e2ac9e0>>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               │                │         │                └ {}
+               │                │         └ ()
+               │                └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function View.as_view.<locals>.view at 0x7a053b622ac0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           │         │         │       └ {}
+           │         │         └ ()
+           │         └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           └ <function View.as_view.<locals>.view at 0x7a053b622a20>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/views/generic/base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           │    │        │         │       └ {}
+           │    │        │         └ ()
+           │    │        └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <function APIView.dispatch at 0x7a054c04d260>
+           └ <reports.consolidated_views.download_views.WrappedAPIView object at 0x7a0538600410>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/rest_framework/views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               │       │         │       └ {}
+               │       │         └ ()
+               │       └ <rest_framework.request.Request: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%...
+               └ <bound method api_view.<locals>.decorator.<locals>.handler of <reports.consolidated_views.download_views.WrappedAPIView objec...
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/rest_framework/decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ (<rest_framework.request.Request: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html...
+           └ <function download_carbone_report_now at 0x7a0546167e20>
+
+> File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/eboost/reports/consolidated_views/download_views.py", line 47, in download_carbone_report_now
+    schedule = ReportSchedule.objects.get(id=report_schedule_id)
+               │              │              └ '69'
+               │              └ <django.db.models.manager.ManagerDescriptor object at 0x7a054d38eab0>
+               └ <class 'sharedapp.models.ReportSchedule'>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   │    │               │      │       └ {'id': '69'}
+                   │    │               │      └ ()
+                   │    │               └ 'get'
+                   │    └ <function BaseManager.get_queryset at 0x7a054e374540>
+                   └ <django.db.models.manager.Manager object at 0x7a053b7f9be0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/db/models/query.py", line 647, in get
+    raise self.model.DoesNotExist(
+          │    │     └ <class 'sharedapp.models.ReportSchedule.DoesNotExist'>
+          │    └ <class 'sharedapp.models.ReportSchedule'>
+          └ <QuerySet []>
+
+sharedapp.models.ReportSchedule.DoesNotExist: ReportSchedule matching query does not exist.
+2025-10-01 07:51:04 | ERROR | reports.consolidated_views.download_views:download_carbone_report_now:111 | Unexpected error in download_carbone_report_now: %s
+Traceback (most recent call last):
+
+  File "/usr/lib/python3.12/threading.py", line 1030, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x746233badda0>
+    └ <Thread(Thread-4 (process_request_thread), started daemon 127964633876160)>
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x746233bada80>
+    └ <Thread(Thread-4 (process_request_thread), started daemon 127964633876160)>
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(Thread-4 (process_request_thread), started daemon 127964633876160)>
+    │    │        │    └ (<socket.socket fd=13, family=2, type=1, proto=0, laddr=('127.0.0.1', 8000), raddr=('127.0.0.1', 37264)>, ('127.0.0.1', 37264))
+    │    │        └ <Thread(Thread-4 (process_request_thread), started daemon 127964633876160)>
+    │    └ <bound method ThreadingMixIn.process_request_thread of <django.core.servers.basehttp.WSGIServer object at 0x74621ddc0e30>>
+    └ <Thread(Thread-4 (process_request_thread), started daemon 127964633876160)>
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+    │    │              │        └ ('127.0.0.1', 37264)
+    │    │              └ <socket.socket fd=13, family=2, type=1, proto=0, laddr=('127.0.0.1', 8000), raddr=('127.0.0.1', 37264)>
+    │    └ <function BaseServer.finish_request at 0x746230c214e0>
+    └ <django.core.servers.basehttp.WSGIServer object at 0x74621ddc0e30>
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    │    │                   │        │               └ <django.core.servers.basehttp.WSGIServer object at 0x74621ddc0e30>
+    │    │                   │        └ ('127.0.0.1', 37264)
+    │    │                   └ <socket.socket fd=13, family=2, type=1, proto=0, laddr=('127.0.0.1', 8000), raddr=('127.0.0.1', 37264)>
+    │    └ <class 'django.core.servers.basehttp.WSGIRequestHandler'>
+    └ <django.core.servers.basehttp.WSGIServer object at 0x74621ddc0e30>
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+    │    └ <function WSGIRequestHandler.handle at 0x7462307aec00>
+    └ <django.core.servers.basehttp.WSGIRequestHandler object at 0x7462323670b0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/servers/basehttp.py", line 227, in handle
+    self.handle_one_request()
+    │    └ <function WSGIRequestHandler.handle_one_request at 0x7462307aeca0>
+    └ <django.core.servers.basehttp.WSGIRequestHandler object at 0x7462323670b0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/servers/basehttp.py", line 252, in handle_one_request
+    handler.run(self.server.get_app())
+    │       │   │    │      └ <function WSGIServer.get_app at 0x7462307adc60>
+    │       │   │    └ <django.core.servers.basehttp.WSGIServer object at 0x74621ddc0e30>
+    │       │   └ <django.core.servers.basehttp.WSGIRequestHandler object at 0x7462323670b0>
+    │       └ <function BaseHandler.run at 0x7462307ac540>
+    └ <django.core.servers.basehttp.ServerHandler object at 0x7462172ed190>
+  File "/usr/lib/python3.12/wsgiref/handlers.py", line 137, in run
+    self.result = application(self.environ, self.start_response)
+    │    │        │           │    │        │    └ <function BaseHandler.start_response at 0x7462307ac900>
+    │    │        │           │    │        └ <django.core.servers.basehttp.ServerHandler object at 0x7462172ed190>
+    │    │        │           │    └ {'SHELL': '/bin/bash', 'SESSION_MANAGER': 'local/sathyamoorthy-HP-Laptop-15-fc0xxx:@/tmp/.ICE-unix/2610,unix/sathyamoorthy-HP...
+    │    │        │           └ <django.core.servers.basehttp.ServerHandler object at 0x7462172ed190>
+    │    │        └ <django.contrib.staticfiles.handlers.StaticFilesHandler object at 0x746230cc8ec0>
+    │    └ None
+    └ <django.core.servers.basehttp.ServerHandler object at 0x7462172ed190>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/contrib/staticfiles/handlers.py", line 80, in __call__
+    return self.application(environ, start_response)
+           │    │           │        └ <bound method BaseHandler.start_response of <django.core.servers.basehttp.ServerHandler object at 0x7462172ed190>>
+           │    │           └ {'SHELL': '/bin/bash', 'SESSION_MANAGER': 'local/sathyamoorthy-HP-Laptop-15-fc0xxx:@/tmp/.ICE-unix/2610,unix/sathyamoorthy-HP...
+           │    └ <django.core.handlers.wsgi.WSGIHandler object at 0x7462310066c0>
+           └ <django.contrib.staticfiles.handlers.StaticFilesHandler object at 0x746230cc8ec0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/wsgi.py", line 124, in __call__
+    response = self.get_response(request)
+               │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │    └ <function BaseHandler.get_response at 0x746230af2b60>
+               └ <django.core.handlers.wsgi.WSGIHandler object at 0x7462310066c0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 140, in get_response
+    response = self._middleware_chain(request)
+               │    │                 └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │    └ <function convert_exception_to_response.<locals>.inner at 0x74621dcdb920>
+               └ <django.core.handlers.wsgi.WSGIHandler object at 0x7462310066c0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <SecurityMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x74621dcdbce0>
+               │           └ <SecurityMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <corsheaders.middleware.CorsMiddleware object at 0x74621ddfce30>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/corsheaders/middleware.py", line 56, in __call__
+    result = self.get_response(request)
+             │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+             │    └ <function convert_exception_to_response.<locals>.inner at 0x74621dcdbd80>
+             └ <corsheaders.middleware.CorsMiddleware object at 0x74621ddfce30>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <TenantMainMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x74622947c4a0>
+               │           └ <TenantMainMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <client.middleware.IpLoggingMiddleware object at 0x74621dc947d0>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/eboost/client/middleware.py", line 29, in __call__
+    response = self.get_response(request)
+               │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │    └ <function convert_exception_to_response.<locals>.inner at 0x746230cc32e0>
+               └ <client.middleware.IpLoggingMiddleware object at 0x74621dc947d0>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <whitenoise.middleware.WhiteNoiseMiddleware object at 0x746230cc8a10>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/whitenoise/middleware.py", line 124, in __call__
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <function convert_exception_to_response.<locals>.inner at 0x746230cc3380>
+           └ <whitenoise.middleware.WhiteNoiseMiddleware object at 0x746230cc8a10>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <SessionMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x746230cc3420>
+               │           └ <SessionMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <CommonMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x746230cc34c0>
+               │           └ <CommonMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <CsrfViewMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x746230cc3560>
+               │           └ <CsrfViewMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <AuthenticationMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x746230cc3600>
+               │           └ <AuthenticationMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <MessageMiddleware get_response=convert_exception_to_response.<locals>.inner>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function convert_exception_to_response.<locals>.inner at 0x746230cc36a0>
+               │           └ <MessageMiddleware get_response=convert_exception_to_response.<locals>.inner>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <XFrameOptionsMiddleware get_response=AccountMiddleware.<locals>.middleware>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/utils/deprecation.py", line 134, in __call__
+    response = response or self.get_response(request)
+               │           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │           │    └ <function AccountMiddleware.<locals>.middleware at 0x746230cc3740>
+               │           └ <XFrameOptionsMiddleware get_response=AccountMiddleware.<locals>.middleware>
+               └ None
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function AccountMiddleware.<locals>.middleware at 0x746230cc37e0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/allauth/account/middleware.py", line 29, in middleware
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function schema_middleware.<locals>.middleware at 0x746230cc3880>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function schema_middleware.<locals>.middleware at 0x746230cc3920>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/eboost/client/middleware.py", line 41, in middleware
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function convert_exception_to_response.<locals>.inner at 0x746230cc39c0>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <silk.middleware.SilkyMiddleware object at 0x746230cc87a0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/silk/middleware.py", line 94, in __call__
+    response = self.get_response(request)
+               │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │    └ <function convert_exception_to_response.<locals>.inner at 0x746230cc3a60>
+               └ <silk.middleware.SilkyMiddleware object at 0x746230cc87a0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <debug_toolbar.middleware.DebugToolbarMiddleware object at 0x746230cc8860>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/middleware.py", line 137, in __call__
+    response = toolbar.process_request(request)
+               │       │               └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               │       └ <bound method Panel.process_request of <debug_toolbar.panels.history.panel.HistoryPanel object at 0x7462172ee0f0>>
+               └ <debug_toolbar.toolbar.DebugToolbar object at 0x74621c3de750>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.versions.VersionsPanel object at 0x74621c137080>>
+           └ <debug_toolbar.panels.history.panel.HistoryPanel object at 0x7462172ee0f0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method TimerPanel.process_request of <debug_toolbar.panels.timer.TimerPanel object at 0x7462172ee2d0>>
+           └ <debug_toolbar.panels.versions.VersionsPanel object at 0x74621c137080>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/timer.py", line 65, in process_request
+    return super().process_request(request)
+                                   └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.settings.SettingsPanel object at 0x74621dc60200>>
+           └ <debug_toolbar.panels.timer.TimerPanel object at 0x7462172ee2d0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method HeadersPanel.process_request of <debug_toolbar.panels.headers.HeadersPanel object at 0x74621711bf50>>
+           └ <debug_toolbar.panels.settings.SettingsPanel object at 0x74621dc60200>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/headers.py", line 48, in process_request
+    return super().process_request(request)
+                                   └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.request.RequestPanel object at 0x74621c21b320>>
+           └ <debug_toolbar.panels.headers.HeadersPanel object at 0x74621711bf50>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.sql.panel.SQLPanel object at 0x74621c2987d0>>
+           └ <debug_toolbar.panels.request.RequestPanel object at 0x74621c21b320>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/debug_toolbar/panels/__init__.py", line 230, in process_request
+    return self.get_response(request)
+           │    │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <bound method Panel.process_request of <debug_toolbar.panels.staticfiles.StaticFilesPanel object at 0x74621c219d00>>
+           └ <debug_toolbar.panels.sql.panel.SQLPanel object at 0x74621c2987d0>
+  [Previous line repeated 5 more times]
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               │            └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <bound method BaseHandler._get_response of <django.core.handlers.wsgi.WSGIHandler object at 0x7462310066c0>>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               │                │         │                └ {}
+               │                │         └ ()
+               │                └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+               └ <function View.as_view.<locals>.view at 0x74621e11eac0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           │         │         │       └ {}
+           │         │         └ ()
+           │         └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           └ <function View.as_view.<locals>.view at 0x74621e11ea20>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/views/generic/base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           │    │        │         │       └ {}
+           │    │        │         └ ()
+           │    │        └ <WSGIRequest: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%0A'>
+           │    └ <function APIView.dispatch at 0x74622ab41260>
+           └ <reports.consolidated_views.download_views.WrappedAPIView object at 0x74621d85dbb0>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/rest_framework/views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               │       │         │       └ {}
+               │       │         └ ()
+               │       └ <rest_framework.request.Request: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html%...
+               └ <bound method api_view.<locals>.decorator.<locals>.handler of <reports.consolidated_views.download_views.WrappedAPIView objec...
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/rest_framework/decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ (<rest_framework.request.Request: GET '/reports/download_report/?report_schedule_id=69&report_type=EngineHours&file_type=html...
+           └ <function download_carbone_report_now at 0x746228c5fe20>
+
+> File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/eboost/reports/consolidated_views/download_views.py", line 47, in download_carbone_report_now
+    schedule = ReportSchedule.objects.get(id=report_schedule_id)
+               │              │              └ '69'
+               │              └ <django.db.models.manager.ManagerDescriptor object at 0x74623017ea80>
+               └ <class 'sharedapp.models.ReportSchedule'>
+
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   │    │               │      │       └ {'id': '69'}
+                   │    │               │      └ ()
+                   │    │               └ 'get'
+                   │    └ <function BaseManager.get_queryset at 0x746230d8c540>
+                   └ <django.db.models.manager.Manager object at 0x74621e2f6d20>
+  File "/home/sathyamoorthy/PycharmProjects/eboost/realm-backend/env/lib/python3.12/site-packages/django/db/models/query.py", line 647, in get
+    raise self.model.DoesNotExist(
+          │    │     └ <class 'sharedapp.models.ReportSchedule.DoesNotExist'>
+          │    └ <class 'sharedapp.models.ReportSchedule'>
+          └ <QuerySet []>
+
+sharedapp.models.ReportSchedule.DoesNotExist: ReportSchedule matching query does not exist.
+2025-10-01 13:14:15 | ERROR | reports.function_reports:saveFileToS3:1319 | Failed to save file to S3: report_name=WeeklyEnergyUsage, error=Required parameter name not set

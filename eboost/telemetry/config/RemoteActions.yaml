@@ -1,0 +1,86 @@
+actions:
+  - value: restart
+    label: Restart
+    requiresInput: false
+    message:
+      action: restart
+    inputConfig: null
+
+  - value: turn_off_lights
+    label: Turn off lights
+    requiresInput: false
+    message:
+      action: turn_off_lights
+    inputConfig: null
+
+  - value: set_modbus_register
+    label: Set modbus register
+    requiresInput: true
+    message: null
+    inputConfig:
+      fieldLabel: Modbus Data
+      placeholder: Enter modbus register data
+      rows: 3
+
+  - value: command
+    label: Command
+    requiresInput: true
+    message: null
+    inputConfig:
+      fieldLabel: Command Data
+      placeholder: Enter command data
+      rows: 3
+
+# UI Labels and text
+ui:
+  deviceModal:
+    actionLabel: Action
+    actionPlaceholder: Select action type
+    messageLabel: Message
+    messagePlaceholder: Enter message to publish
+    cancelButton: Cancel
+    publishButton: Publish
+    confirmTitle: Send action to device?
+    confirmDescriptionTemplate: Are you sure you want to send this action to the selected device?
+    confirmOk: Yes
+    confirmCancel: No
+    allowedActions: 
+      - set_modbus_register
+      - command
+
+  customerModal:
+    title: Customer-Level Action
+    customerLabel: Select Customer
+    actionLabel: Action
+    actionPlaceholder: Select action type
+    messageLabel: Message
+    messagePlaceholder: Enter message to publish
+    cancelButton: Cancel
+    publishButton: Publish
+    confirmTitle: Publish customer-level action?
+    confirmDescription: This will send the message to ALL devices for this customer
+    confirmOk: Yes
+    confirmCancel: No
+    allowedActions: 
+      - set_modbus_register
+      - command
+      - restart
+      - turn_off_lights
+
+
+  locationModal:
+    titlePrefix: Location-Level Action
+    actionLabel: Action
+    actionPlaceholder: Select action type
+    messageLabel: Message
+    messagePlaceholder: Enter message to publish
+    cancelButton: Cancel
+    publishButton: Publish
+    confirmTitle: Publish location-level action?
+    confirmDescriptionTemplate: This will send the message to ALL devices at {location}
+    confirmOk: Yes
+    confirmCancel: No
+    allowedActions: 
+      - set_modbus_register
+      - command
+

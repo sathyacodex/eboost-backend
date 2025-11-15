@@ -1,0 +1,548 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.12.0/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.12.0/mapbox-gl.js"></script>
+
+    
+    <title>EBOOST - Dashboard</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="{% static 'vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="{% static 'css/sb-admin-2.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/loading.css' %}" rel="stylesheet">
+
+
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+            <select id="avail-sites" class="form-select" aria-label="Default select example" onchange="get_tenant()">
+              <option selected disabled>Available Sites</option>
+                {% for i in sites %}
+              <option >{{i.name}}</option>
+              {% endfor %}
+            </select><pre>  </pre>
+
+<script>document.getElementById('avail-sites').value=sites[0]</script>
+
+
+            <div class="spinner-border text-primary" id="spinner-loading" style="width: 2rem; height: 2rem;" role="status">
+                <span class="visually-hidden"></span>
+              </div>
+           
+
+            <a class="align-items-center justify-content-center" href="#">
+
+                <div class="sidebar-brand-text mx-3" style="margin-left: 550px!important;">
+                 <img class="sidebar-card-illustration mb-2" 
+                 src="{% static 'img/logo.png' %}"  style="height:40px;" alt="logo">
+                </div>
+            </a>
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+                        <!-- Nav Item - Search Dropdown (Visible Only XS) -->
+                        <li class="nav-item dropdown no-arrow d-sm-none">
+                            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-search fa-fw"></i>
+                            </a>
+                            <!-- Dropdown - Messages -->
+                            <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in"
+                                aria-labelledby="searchDropdown">
+                                <form class="form-inline mr-auto w-100 navbar-search">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control bg-light border-0 small"
+                                            placeholder="Search for..." aria-label="Search"
+                                            aria-describedby="basic-addon2">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-primary" type="button">
+                                                <i class="fas fa-search fa-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </li>
+
+
+
+                        <!-- Nav Item - Alerts -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-bell fa-fw"></i>
+                                <!-- Counter - Alerts -->
+                                <span class="badge badge-danger badge-counter"></span>
+                            </a>
+                            <!-- Dropdown - Alerts -->
+                            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="alertsDropdown">
+                                <h6 class="dropdown-header">
+                                    Alerts Center
+                                </h6>
+                
+<!-- 
+                                <a class="dropdown-item d-flex align-items-center" href="#">
+                                    <div class="mr-3">
+                                        <div class="icon-circle bg-warning">
+                                            <i class="fas fa-exclamation-triangle text-white"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="small text-gray-500">Fuel Level alert</div>
+                                                     Fuel Level 1 is going down. Email sent!
+
+                                    </div>
+                                </a>
+                                <a class="dropdown-item text-center small text-gray-500" href="#">Show All Alerts</a>
+                            </div>
+                        </li> -->
+
+                    
+                        
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Welcome {{ request.tenant.name }}</span>
+                                <img class="img-profile rounded-circle"
+                                    src="{% static 'img/undraw_profile.svg' %}">
+                            </a>
+                            <!-- Dropdown - User Information -->
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Profile
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Settings
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Activity Log
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="/logout" data-toggle="modal" data-target="#logoutModal">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Logout
+                                </a>
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800" id="site-description-2">Dashboard</h1>
+                        <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
+                                class="fas fa-download fa-sm text-white-50"></i> Generate Report</a>
+
+
+                    
+                    </div>
+
+                    <!-- Content Row -->
+                    <div class="row">
+
+
+                        <!-- Earnings (Monthly) Card Example -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                Charger </div>
+                                            <div class="h6 mb-0 font-weight-bold text-gray-800" id="bp_charger_data">
+                                        
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                 
+
+                        <!-- Power Generation -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1" >
+                                                Power Generation</div>
+                                            <div  id="bpdata_powergeneration" class="h6 mb-0 font-weight-bold text-gray-800">
+
+                                            </div>
+
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+      
+                            <!-- FUEL -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-warning shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                             Fuel Percentage</div>
+                                            <div id="fuel-1" class="h6 mb-0 font-weight-bold text-gray-800"></div>
+                                            <div id="fuelstatus" class="h6 mb-0 font-weight-bold text-gray-800"></div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOLAR -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-danger shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                               Solar </div>
+                                            <div id="solar_status" class="h6 mb-0 font-weight-bold text-gray-800">
+                                
+        
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                               <p> Security </p></div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800"></div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                               <p> INTERNET </p></div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800"></div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                
+                    <!-- Content Row -->
+                    <div class="container-fluid">
+                    <div class="row">
+                        <!-- Area Chart -->
+                        <div class="col-xl-20 col-xl-12">
+                            <div class="card shadow mb-4">
+                                <!-- Card Header - Dropdown -->
+                                <div
+                                    class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                    <h6 class="m-0 font-weight-bold text-primary">Fuel History</h6>
+                                    <div class="dropdown no-arrow">
+                                        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
+                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in"
+                                            aria-labelledby="dropdownMenuLink">
+                                            <div class="dropdown-header">Dropdown Header:</div>
+                                            <a class="dropdown-item" href="#">Action</a>
+                                            <a class="dropdown-item" href="#">Another action</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="#">Something else here</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Card Body -->
+                                <div class="card-body">
+                                    <div class="chart-area" id="fuel-chartid">
+                                        <canvas id="FuelChart" style="width:100px !important; height:20px !important;"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row row-cols-1">
+                        <div id="map" class="col">
+                            <h1>Site Location</h1>
+                            <p>Site location is to be displayed here.</p>
+                          </div>
+</div>
+                                <!-- Card Body -->
+                                <div class="card-body">
+    
+                                    <div class="mt-4 text-center small">
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="{% static 'vendor/jquery-easing/jquery.easing.min.js' %}"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="{% static 'js/sb-admin-2.min.js' %}"></script>
+
+    <!-- Page level plugins -->
+    <script src="{% static 'vendor/chart.js/Chart.min.js' %}"></script>
+
+    <!-- Page level custom scripts -->
+
+</body>
+
+<script>
+
+  let tenant_channel = "{{request.tenant.name}}"
+  let host_addr = new URL('/ws/channel/'+tenant_channel+'/', window.location.href);
+  host_addr.protocol = host_addr.protocol.replace('http', 'ws');
+  let socket = new WebSocket(host_addr.href);
+
+// Connection opened
+socket.addEventListener('open', (event) => {
+    console.log("connected");
+});
+
+socket.onmessage = (event) => {
+  console.log(event.data); 
+//   var parsed_data = JSON.parse(event.data);
+  //  mqtt message is parsed
+//   for (var res of parsed_data.message) {
+//             console.log(res['Parameter'] + res['Value']);
+//     }
+}
+
+
+
+
+    var loading_stat = document.getElementById("spinner-loading");
+    loading_stat.style.display = "none";
+
+    function get_tenant_triger() {
+        var x = document.getElementById("avail-sites").value;
+        console.log(x);
+        return x;
+
+}
+
+function location_map(long,lat){
+    mapboxgl.accessToken = 'pk.eyJ1IjoiYWlzd2FyeWEtY3AiLCJhIjoiY2xkaW1rbHEzMDUzZTNvbnp2dmJpcGduZiJ9.MHhp1VjGU_jATiGU6n99pQ';
+const map = new mapboxgl.Map({
+container: 'map',
+// Choose from Mapbox's core styles, or make your own style with Mapbox Studio
+style: 'mapbox://styles/mapbox/streets-v12',
+center: [long,lat],
+zoom: 8
+});
+ 
+// Create a default Marker and add it to the map.
+const marker1 = new mapboxgl.Marker()
+.setLngLat([long,lat])
+.addTo(map);
+}
+
+
+
+// function write_mqtt(payload){
+//     var target = document.getElementById("mqtt_data");
+//     for (var [key, value] of Object.entries(payload)) {
+//         target.innerHTML = key + value ;
+//     }
+
+// }
+
+var datax;
+var datay;
+
+function get_tenant() {
+    // get mqtt data in this 10 minute interval
+    // setInterval(get_mqtt_data,600000);
+    // get_mqtt_data()
+    clearchart();
+    
+    loading_stat.style.display = "flex";
+    var current_site = get_tenant_triger();
+    fetch('get_tenant', {
+  method: 'POST',
+  headers: {
+    'Accept': 'application/json, text/plain, */*',
+    'Content-Type': 'application/json',
+    "X-CSRFToken": "{{ csrf_token }}",
+  },
+  body: JSON.stringify({'site':current_site})
+}).then(res => res.json())
+  .then(function(res) {
+    loading_stat.style.display = "none";
+    console.log(res.fuel_graph);
+    res.fuel_graph.datax ? histgraph(res.fuel_graph.datax,res.fuel_graph.datay) : histgraph(null,null);
+    document.getElementById("fuel-1").innerHTML = res.fuel ? res.fuel : null;
+    document.getElementById("fuelstatus").innerHTML = res.fuel_alert_stat ? "Status: "+res.fuel_alert_stat : null;
+    
+    document.getElementById("bp_charger_data").innerHTML = res.incharge_data.status ? res.incharge_data.status : null;
+    document.getElementById("bpdata_powergeneration").innerHTML = res.incharge_data.conn_status ? res.incharge_data.conn_status : null;
+    document.getElementById("solar_status").innerHTML = res.incharge_data.solar_status ? res.incharge_data.solar_status : null;
+    res.location ? location_map(res.location.longitude,res.location.latitude) : location_map(0,0);
+    
+});
+}
+
+function clearchart()
+{
+document.getElementById("fuel-chartid").innerHTML = '&nbsp;';
+document.getElementById("fuel-chartid").innerHTML = '<canvas id="FuelChart" style="width:100px !important; height:20px !important;"></canvas>';
+
+
+}
+
+function histgraph(datax,datay){
+3
+// document.getElementById("fuel-chartid").innerHTML = '<canvas id="mybarChart2"></canvas>';
+if (datax !=null){
+datay = datay.map(i=>Number(i));
+}
+var myChart = new Chart("FuelChart", {
+  type: "line",
+  data: {
+    labels: datax,
+    datasets: [{
+      fill: false,
+      lineTension: 0,
+      backgroundColor: "rgba(0,0,255,1.0)",
+      borderColor: "rgba(0,0,255,0.1)",
+      data: datay
+    }]
+  },
+  options: {
+    legend: {display: false},
+    scales: {
+      yAxes: [{ticks: {min: 6, max:100}}],
+    }
+  }
+});
+if (datax == null){
+    clearchart();
+}
+}
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+</html>

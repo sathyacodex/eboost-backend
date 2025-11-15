@@ -1,0 +1,36 @@
+2025-10-15 10:58:26 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen3 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 10:58:26 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: EngineBatteryVoltage | Value: 13.9
+2025-10-15 10:58:26 | SUCCESS | telemetry.views:store_payload:146 | Updated telemetry | ID: 34 | Customer: bchydro | Site: 5 | Generator: gen3 | Key: EngineBatteryVoltage | Value: 13.9
+2025-10-15 10:58:37 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen3 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 10:58:37 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-15 10:58:37 | SUCCESS | telemetry.views:store_payload:146 | Updated telemetry | ID: 34 | Customer: bchydro | Site: 5 | Generator: gen3 | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-15 12:11:53 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen2 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:11:53 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: EngineSpeed | Value: 3606
+2025-10-15 12:11:54 | SUCCESS | telemetry.views:store_payload:146 | Created telemetry | ID: 37 | Customer: bchydro | Site: 5 | Generator: gen2 | Key: EngineSpeed | Value: 3606
+2025-10-15 12:11:54 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen2 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:11:54 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: GeneratorFrequency | Value: 60.1
+2025-10-15 12:11:54 | SUCCESS | telemetry.views:store_payload:146 | Created telemetry | ID: 38 | Customer: bchydro | Site: 5 | Generator: gen2 | Key: GeneratorFrequency | Value: 60.1
+2025-10-15 12:11:54 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen2 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:11:54 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: GeneratorL1-L2voltage | Value: 240.2
+2025-10-15 12:11:54 | SUCCESS | telemetry.views:store_payload:146 | Created telemetry | ID: 39 | Customer: bchydro | Site: 5 | Generator: gen2 | Key: GeneratorL1-L2voltage | Value: 240.2
+2025-10-15 12:11:54 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen2 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:11:54 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: GeneratorL1current | Value: 18.8
+2025-10-15 12:11:54 | SUCCESS | telemetry.views:store_payload:146 | Created telemetry | ID: 40 | Customer: bchydro | Site: 5 | Generator: gen2 | Key: GeneratorL1current | Value: 18.8
+2025-10-15 12:11:54 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen2 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:11:54 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: GeneratorL2current | Value: 6.1
+2025-10-15 12:11:54 | SUCCESS | telemetry.views:store_payload:146 | Created telemetry | ID: 41 | Customer: bchydro | Site: 5 | Generator: gen2 | Key: GeneratorL2current | Value: 6.1
+2025-10-15 12:12:00 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen1 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:12:00 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: EngineBatteryVoltage | Value: 14.2
+2025-10-15 12:12:00 | SUCCESS | telemetry.views:store_payload:146 | Updated telemetry | ID: 36 | Customer: bchydro | Site: 5 | Generator: gen1 | Key: EngineBatteryVoltage | Value: 14.2
+2025-10-15 12:12:04 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen2 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:12:04 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-15 12:12:04 | SUCCESS | telemetry.views:store_payload:146 | Created telemetry | ID: 42 | Customer: bchydro | Site: 5 | Generator: gen2 | Key: EngineBatteryVoltage | Value: 13.8
+2025-10-15 12:12:04 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen2 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:12:04 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: GeneratorL1-L2voltage | Value: 240.8
+2025-10-15 12:12:04 | SUCCESS | telemetry.views:store_payload:146 | Updated telemetry | ID: 39 | Customer: bchydro | Site: 5 | Generator: gen2 | Key: GeneratorL1-L2voltage | Value: 240.8
+2025-10-15 12:12:04 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen2 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:12:04 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: GeneratorL1current | Value: 20.2
+2025-10-15 12:12:04 | SUCCESS | telemetry.views:store_payload:146 | Updated telemetry | ID: 40 | Customer: bchydro | Site: 5 | Generator: gen2 | Key: GeneratorL1current | Value: 20.2
+2025-10-15 12:12:11 | INFO | telemetry.views:store_payload:94 | Received telemetry | Customer: bchydro | Site: 5 | Generator: gen1 | Topic: Pioneer/Prod/Sites/Gen/BCHYDRO/5/GENX | Validation: customer_list
+2025-10-15 12:12:11 | DEBUG | telemetry.views:store_payload:124 | Processing | Key: EngineBatteryVoltage | Value: 14.3
+2025-10-15 12:12:11 | SUCCESS | telemetry.views:store_payload:146 | Updated telemetry | ID: 36 | Customer: bchydro | Site: 5 | Generator: gen1 | Key: EngineBatteryVoltage | Value: 14.3

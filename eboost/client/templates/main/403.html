@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>[e-Boost] status page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{% static 'main/css/bootstrap.min.css' %}" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+  <div class="container mt-3">
+
+    <div class="card">
+
+      <div class="card-body">
+        <img src="{% static 'main/img/logo.png' %}" alt="logo" width="160">
+        <br><br>
+        <h4 class="card-title">Access Denied!</h4>
+        <h6 class="card-text">You do not have permission to perform this administrative action.</h6>
+        <br>
+        <p class="card-link">If you think you should not see this page, please contact us.<br>
+          The [e-Boost] Team</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

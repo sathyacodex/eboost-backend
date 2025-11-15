@@ -1,0 +1,74 @@
+services:
+  eboost-django-api:
+    build: .
+    healthcheck:
+      #Check that checks if the migrations are complete
+      test: ["CMD", "test", "-f", "/app/migrations_complete"]
+      interval: 5s
+      timeout: 30s
+      retries: 2
+    image: realm-backend
+    container_name: eboost_v3_dev
+    # command: is omitted and it hence runs entrypoint.sh
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - /etc/RapidSSL:/etc/RapidSSL:ro   # Mount SSL certificates as read-only
+    env_file:
+      - .env
+    networks:
+      - eboost-backend-net
+    depends_on:
+      - redis
+
+  celery:
+    image: realm-backend
+    container_name: eboost_celery_worker
+    command: celery -A eboost worker --loglevel=info
+    environment:
+      - PYTHONPATH=/app/eboost
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    networks:
+      - eboost-backend-net
+    depends_on:
+      eboost-django-api: 
+      #we make base image as dependency to ensure that the migrations are complete before starting the beat
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  celery-beat:
+    image: realm-backend
+    container_name: eboost_celery_beat
+    command: celery -A eboost beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    environment:
+      - PYTHONPATH=/app/eboost
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    networks:
+      - eboost-backend-net
+    depends_on: 
+      eboost-django-api: 
+      #we make base image as dependency to ensure that the migrations are complete before starting the beat
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  redis:
+    image: redis:7
+    container_name: redis_dev
+    ports:
+      - "6379:6379"
+    networks:
+      - eboost-backend-net
+
+networks:
+  # auto-create the network when it doesn’t exist. 
+  eboost-backend-net: 
+    external: true
